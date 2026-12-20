@@ -1,4 +1,4 @@
-namespace core;
+namespace industry_twin_core;
 
 import std;
 

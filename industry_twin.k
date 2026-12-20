@@ -1,7 +1,7 @@
 namespace industry_twin;
 
 import std;
-import .internal.core;
+import .internal.industry_twin_core;
 
 struct TwinState {
     device_id: i64 = 1,
@@ -28,7 +28,7 @@ fn snapshot_state(twin: TwinState&, seq: i64, temp_c: i64, rpm: i64, quality: i6
     if seq <= twin.last_seq {
         return SnapshotResult { ok: false, rc: 1, seq: twin.last_seq, temp_c: twin.temp_c, rpm: twin.rpm };
     }
-    if !core::quality_is_good(quality) {
+    if !industry_twin_core::quality_is_good(quality) {
         return SnapshotResult { ok: false, rc: 2, seq: twin.last_seq, temp_c: twin.temp_c, rpm: twin.rpm };
     }
     twin.last_seq = seq;
