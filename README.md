@@ -1,6 +1,6 @@
 # k-industry-twin
 
-K1860 · 设备状态快照 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1860 · 设备状态快照 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 数字孪生设备状态快照更新，强制序号单调递增且质量码 GOOD 才允许推进快照，坏质量或乱序旧帧不得污染已确认状态。
 
@@ -11,7 +11,7 @@ K1860 · 设备状态快照 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import industry_twin;`：
 
 ```sh
-k add kense-labs/k-industry-twin --version "^0.1.0"
+k add kense-labs/k-industry-twin --version "^0.1.1"
 k lock
 k audit
 ```
