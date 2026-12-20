@@ -9,5 +9,10 @@ fn main() {
     let dup = industry_twin::snapshot_state(t, 2, 99, 9999, 0);
     assert(!dup.ok && dup.rc == 1 && t.temp_c == 42);
     assert(industry_twin::twin_diagnostic(dup.rc) == "stale_or_duplicate_sequence");
+
+    let b2 = industry_twin::snapshot_state(t, 3, 50, 1700, 1);
+    assert(!b2.ok && b2.rc == 2 && t.last_seq == 2);
+    assert(industry_twin::twin_diagnostic(0) == "ok");
+    assert(industry_twin::twin_diagnostic(2) == "bad_telemetry_quality_rejected");
     print("E2E OK");
 }
