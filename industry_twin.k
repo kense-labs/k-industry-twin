@@ -18,13 +18,13 @@ struct SnapshotResult {
     rpm:    i64  = 0,
 }
 
-fn twin_diagnostic(rc: i64) -> const u8[:] {
+inline fn twin_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "stale_or_duplicate_sequence"; }
     return "bad_telemetry_quality_rejected";
 }
 
-fn snapshot_state(twin: TwinState&, seq: i64, temp_c: i64, rpm: i64, quality: i64) -> SnapshotResult {
+inline fn snapshot_state(twin: TwinState&, seq: i64, temp_c: i64, rpm: i64, quality: i64) -> SnapshotResult {
     if seq <= twin.last_seq {
         return SnapshotResult { ok: false, rc: 1, seq: twin.last_seq, temp_c: twin.temp_c, rpm: twin.rpm };
     }
